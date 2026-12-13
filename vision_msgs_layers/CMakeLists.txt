@@ -20,7 +20,10 @@ target_compile_features(bounding_box_2d PUBLIC c_std_99 cxx_std_17)  # Require C
 target_include_directories(bounding_box_2d PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>)
-ament_target_dependencies(bounding_box_2d ${THIS_PACKAGE_INCLUDE_DEPENDS})
+target_include_directories(bounding_box_2d PUBLIC ${rqt_image_overlay_layer_INCLUDE_DIRS})
+target_link_libraries(bounding_box_2d
+  ${rqt_image_overlay_layer_LIBRARIES}
+  ${vision_msgs_TARGETS})
 pluginlib_export_plugin_description_file(rqt_image_overlay_layer plugins.xml)
 
 # Causes the visibility macros to use dllexport rather than dllimport,
